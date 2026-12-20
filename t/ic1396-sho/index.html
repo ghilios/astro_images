@@ -39,7 +39,10 @@ footer{color:var(--dim);font-size:12px;padding:20px;text-align:center;border-top
 <footer>IC 1396 and the Elephant's Trunk (SHO) · published 2026-12-20</footer>
 <script src="../../vendor/openseadragon/openseadragon.min.js"></script>
 <script>
-OpenSeadragon({ id: 'viewer', prefixUrl: '../../vendor/openseadragon/images/', tileSources: 'tiles/image.dzi',
+var CF = location.hostname === 'hilioscabin.com' || location.hostname.endsWith('.hilioscabin.com');
+var TS = CF ? { Image: { xmlns: 'http://schemas.microsoft.com/deepzoom/2008', Url: 'https://tiles.hilioscabin.com/ic1396-sho/image_files/', Format: 'jpg',
+  Overlap: '1', TileSize: '254', Size: { Width: '9471', Height: '6308' } } } : 'tiles/image.dzi';
+OpenSeadragon({ id: 'viewer', prefixUrl: '../../vendor/openseadragon/images/', tileSources: TS,
   showNavigator: true, navigatorPosition: 'BOTTOM_RIGHT', maxZoomPixelRatio: 2, visibilityRatio: 0.6,
   animationTime: 0.6, springStiffness: 9, gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
   showRotationControl: false, showFullPageControl: true, immediateRender: false, preserveImageSizeOnResize: true });
